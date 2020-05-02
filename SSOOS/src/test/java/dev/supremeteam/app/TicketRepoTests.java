@@ -3,6 +3,7 @@ package dev.supremeteam.app;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.sql.Time;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,7 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.transaction.annotation.Transactional;
 
 import dev.supremeteam.entities.Ticket;
+import dev.supremeteam.entities.User;
 import dev.supremeteam.repositories.TicketRepository;
 import dev.supremeteam.repositories.UserRepository;
 
@@ -48,14 +50,15 @@ class TicketRepoTests {
 		Ticket ticket = tRepo.findById(5).get();
 		System.out.println(ticket);
 		System.out.println(ticket.getUser());
-		System.out.println(ticket.getPizzas());
+	//	System.out.println(ticket.getPizzas());
 	}
 	
-//	@Test
-//	void getTicketByUser() {
-//		Ticket ticket = tRepo.TicketByUsername("raymond02");
-//		System.out.println(ticket);
-//		
-//	}
+	@Test
+	void finduserbyname() {
+		User user = uRepo.findByUsername("newuser");
+		List<Ticket> ticket = tRepo.getTicketByUser(user);
+		System.out.println(ticket);
+		
+	}
 
 }
